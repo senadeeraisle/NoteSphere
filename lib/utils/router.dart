@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
+import 'package:notes_sphere/models/notes_model.dart';
+import 'package:notes_sphere/pages/create_new_note.dart';
+import 'package:notes_sphere/pages/edit_note_page.dart';
 import 'package:notes_sphere/pages/home_page.dart';
+import 'package:notes_sphere/pages/notes_by_categary_page.dart';
 import 'package:notes_sphere/pages/notes_page.dart';
 import 'package:notes_sphere/pages/todos_page.dart';
 
@@ -31,6 +35,30 @@ class AppRoutes {
         path: "/todos",
         builder: (context, state) {
           return TodosPage();
+        },
+      ),
+      GoRoute(
+        name: "category",
+        path: "/category",
+        builder: (context, state) {
+          final String category = state.extra as String;
+          return NotesByCategaryPage(category: category);
+        },
+      ),
+      GoRoute(
+        name: "create-note",
+        path: "/create-note",
+        builder: (context, state) {
+          final bool isNewCategoryVar = state.extra as bool;
+          return CreateNewNote(isNewCategory: isNewCategoryVar);
+        },
+      ),
+      GoRoute(
+        name: "edit note",
+        path: "/edit-note",
+        builder: (context, state) {
+          final Note note = state.extra as Note;
+          return EditNotePage(note: note);
         },
       ),
     ],

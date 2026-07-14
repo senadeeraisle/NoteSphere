@@ -53,7 +53,8 @@ class _ProgressCardState extends State<ProgressCard> {
                 width: MediaQuery.of(context).size.width * 0.19,
                 height: MediaQuery.of(context).size.width * 0.19,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
+                  shape: BoxShape.circle,
+                  // borderRadius: BorderRadius.circular(100),
                   gradient: AppColors.kPrimaryGradiant,
                 ),
               ),

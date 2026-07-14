@@ -1,10 +1,12 @@
 import 'package:hive/hive.dart';
 import 'package:notes_sphere/models/notes_model.dart';
+import 'package:uuid/uuid.dart';
 
 class NoteService {
   // Defalut Notes
   List<Note> defalutNotes = [
     Note(
+      id: const Uuid().v4(),
       title: "Meeting Notes",
       category: "Work",
       description:
@@ -12,6 +14,7 @@ class NoteService {
       date: DateTime.now(),
     ),
     Note(
+      id: const Uuid().v4(),
       title: "Grocery List",
       category: "Personal",
       description:
@@ -19,10 +22,18 @@ class NoteService {
       date: DateTime.now(),
     ),
     Note(
+      id: const Uuid().v4(),
       title: "Book Recommendations",
       category: "Hobby",
       description:
           "Recently read 'Sapiens' by Yuval Noah Harari, which offered fascinating insights into the history of humankind. Also enjoyed 'Atomic Habits' by James Clear, a practical guide to building good habits and breaking bad ones.",
+      date: DateTime.now(),
+    ),
+    Note(
+      id: const Uuid().v4(),
+      title: "Exam Preparation",
+      category: "Education",
+      description: "Cover unit 3 section in physics",
       date: DateTime.now(),
     ),
   ];
@@ -49,5 +60,78 @@ class NoteService {
       return notes.cast<Note>().toList();
     }
     return [];
+  }
+
+  //method to add a new note
+
+  Future<void> addNote(Note note) async {
+    try {
+      final dynamic allNotes = await _myBox.get("notes");
+      allNotes.add(note);
+      await _myBox.put("notes", allNotes);
+    } catch (err) {
+      print(err.toString());
+    }
+  }
+
+  // loop through all notes and create an object where the key is the category and the value is the note in that category
+  Map<String, List<Note>> getNotesByCategoryMap(List<Note> allNotes) {
+    final Map<String, List<Note>> notesByGategory = {};
+    for (final note in allNotes) {
+      if (notesByGategory.containsKey(note.category)) {
+        notesByGategory[note.category]!.add(note);
+      } else {
+        notesByGategory[note.category] = [note];
+      }
+    }
+    return notesByGategory;
+  }
+
+  // Method to get the note according to the category
+  Future<List<Note>> getNotesByCategoryName(String category) async {
+    final dynamic allNotes = await _myBox.get("notes");
+    final List<Note> notes = [];
+    for (final note in allNotes) {
+      if (note.category == category) {
+        notes.add(note);
+      }
+    }
+    return notes;
+  }
+
+  //method to update notes
+  Future<void> updateNote(Note note) async {
+    try {
+      final dynamic allNotes = await _myBox.get("notes");
+      final int index = allNotes.indexWhere((element) => element.id == note.id);
+      allNotes[index] = note;
+      await _myBox.put("notes", allNotes);
+    } catch (err) {
+      print(err.toString());
+    }
+  }
+
+  //method to delete notes
+  Future<void> deleteNote(String noteId) async {
+    try {
+      final dynamic allNotes = await _myBox.get("notes");
+      allNotes.removeWhere((element) => element.id == noteId);
+      await _myBox.put("notes", allNotes);
+    } catch (err) {
+      print(err.toString());
+    }
+  }
+
+  //method to get all the categories
+
+  Future<List<String>> loadNoteCategories() async {
+    final List<String> categories = [];
+    final dynamic allNotes = await _myBox.get("notes");
+    for (final note in allNotes) {
+      if (!categories.contains(note.category)) {
+        categories.add(note.category);
+      }
+    }
+    return categories;
   }
 }
