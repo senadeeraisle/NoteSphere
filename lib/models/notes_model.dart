@@ -22,5 +22,5 @@ class Note {
     required this.category,
     required this.description,
     required this.date,
-  }) : id = id ?? Uuid().v4();
+  }) : id = id ?? const Uuid().v4();
 }

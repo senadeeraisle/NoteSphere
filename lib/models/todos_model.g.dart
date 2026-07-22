@@ -22,13 +22,14 @@ class ToDosAdapter extends TypeAdapter<ToDos> {
       description: fields[2] as String,
       date: fields[3] as DateTime,
       time: fields[4] as DateTime,
+      isDone: fields[5] as bool,
     );
   }
 
   @override
   void write(BinaryWriter writer, ToDos obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -38,7 +39,9 @@ class ToDosAdapter extends TypeAdapter<ToDos> {
       ..writeByte(3)
       ..write(obj.date)
       ..writeByte(4)
-      ..write(obj.time);
+      ..write(obj.time)
+      ..writeByte(5)
+      ..write(obj.isDone);
   }
 
   @override

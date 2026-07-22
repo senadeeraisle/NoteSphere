@@ -31,9 +31,9 @@ class _NotesToDoCardState extends State<NotesToDoCard> {
         child: Column(
           children: [
             Icon(widget.icon, size: 40),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Text(widget.title, style: AppTextStyles.appDescription),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             Text(
               widget.description,
               style: AppTextStyles.appDescriptionSmall.copyWith(

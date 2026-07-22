@@ -5,13 +5,13 @@ class ThemeClass {
   static ThemeData darkTheme = ThemeData(
     primaryColor: ThemeData.dark().primaryColor,
     scaffoldBackgroundColor: AppColors.kBgColor,
-    colorScheme: ColorScheme.dark().copyWith(primary: AppColors.kWhiteColor),
-    appBarTheme: AppBarTheme(
+    colorScheme: const ColorScheme.dark().copyWith(primary: AppColors.kWhiteColor),
+    appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.kBgColor,
       elevation: 0,
       iconTheme: IconThemeData(color: AppColors.kWhiteColor),
     ),
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: AppColors.kFabColor,
     ),
   );

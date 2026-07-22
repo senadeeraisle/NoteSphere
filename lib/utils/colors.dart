@@ -12,7 +12,7 @@ class AppColors {
   static const int gradiantStart = 0XFF01F0FF;
   static const int gradiantEnd = 0XFF4441ED;
 
-  static LinearGradient kPrimaryGradiant = LinearGradient(
+  static LinearGradient kPrimaryGradiant = const LinearGradient(
     colors: [Color(gradiantStart), Color(gradiantEnd)],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,

@@ -23,7 +23,7 @@ class _ProgressCardState extends State<ProgressCard> {
         ? widget.completedTasks / widget.totalTasks * 100
         : 0;
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: AppColors.kCardColor,
@@ -34,7 +34,7 @@ class _ProgressCardState extends State<ProgressCard> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Today's Progress", style: AppTextStyles.appDescription),
+              const Text("Today's Progress", style: AppTextStyles.appDescription),
               const SizedBox(height: 5),
               SizedBox(
                 width: MediaQuery.of(context).size.width * 0.69,

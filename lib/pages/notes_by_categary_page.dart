@@ -98,6 +98,12 @@ class _NotesByCategaryPageState extends State<NotesByCategaryPage> {
                     editNote: () async {
                       editNote(noteList[index]);
                     },
+                    goToSingleNote: () {
+                      AppRoutes.routes.push(
+                        "/single-note-page",
+                        extra: noteList[index],
+                      );
+                    },
                   );
                 },
               ),

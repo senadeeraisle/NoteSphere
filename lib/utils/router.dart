@@ -6,6 +6,7 @@ import 'package:notes_sphere/pages/edit_note_page.dart';
 import 'package:notes_sphere/pages/home_page.dart';
 import 'package:notes_sphere/pages/notes_by_categary_page.dart';
 import 'package:notes_sphere/pages/notes_page.dart';
+import 'package:notes_sphere/pages/single_note_page.dart';
 import 'package:notes_sphere/pages/todos_page.dart';
 
 class AppRoutes {
@@ -18,7 +19,7 @@ class AppRoutes {
       GoRoute(
         path: "/",
         builder: (context, state) {
-          return HomePage();
+          return const HomePage();
         },
       ),
       //notes page
@@ -26,7 +27,7 @@ class AppRoutes {
         name: "notes",
         path: "/notes",
         builder: (context, state) {
-          return NotesPage();
+          return const NotesPage();
         },
       ),
       /*toDo page*/
@@ -34,7 +35,7 @@ class AppRoutes {
         name: "todos",
         path: "/todos",
         builder: (context, state) {
-          return TodosPage();
+          return const TodosPage();
         },
       ),
       GoRoute(
@@ -59,6 +60,14 @@ class AppRoutes {
         builder: (context, state) {
           final Note note = state.extra as Note;
           return EditNotePage(note: note);
+        },
+      ),
+      GoRoute(
+        name: "single note page",
+        path: "/single-note-page",
+        builder: (context, state) {
+          final Note note = state.extra as Note;
+          return SingleNotePage(note: note);
         },
       ),
     ],

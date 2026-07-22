@@ -8,12 +8,14 @@ class NoteByCategoryCard extends StatefulWidget {
   final String noteContent;
   final Future Function() deleteNote;
   final Future Function() editNote;
+  final Function() goToSingleNote;
   const NoteByCategoryCard({
     super.key,
     required this.noteTitle,
     required this.noteContent,
     required this.deleteNote,
     required this.editNote,
+    required this.goToSingleNote,
   });
 
   @override
@@ -46,21 +48,28 @@ class _NoteByCategoryCardState extends State<NoteByCategoryCard> {
               ],
             ),
             const SizedBox(height: AppConstants.kDefaultPadding),
-            Text(
-              widget.noteTitle,
-              style: AppTextStyles.appTitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: AppConstants.kDefaultPadding / 2),
-            Text(
-              widget.noteContent,
-              style: AppTextStyles.appDescriptionSmall.copyWith(
-                color: AppColors.kWhiteColor.withValues(alpha: 0.5),
+            GestureDetector(
+              onTap: widget.goToSingleNote,
+              child: Column(
+                children: [
+                  Text(
+                    widget.noteTitle,
+                    style: AppTextStyles.appTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: AppConstants.kDefaultPadding / 2),
+                  Text(
+                    widget.noteContent,
+                    style: AppTextStyles.appDescriptionSmall.copyWith(
+                      color: AppColors.kWhiteColor.withValues(alpha: 0.5),
+                    ),
+                    textAlign: TextAlign.left,
+                    maxLines: 6,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
-              textAlign: TextAlign.left,
-              maxLines: 6,
-              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:notes_sphere/models/notes_model.dart';
+import 'package:notes_sphere/services/note_service.dart';
 import 'package:notes_sphere/utils/constants.dart';
 import 'package:notes_sphere/utils/router.dart';
 import 'package:notes_sphere/utils/text_styles.dart';
@@ -13,18 +15,34 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final NoteService noteService = NoteService();
+  List<Note> allNotes = [];
+  //load notes
+  @override
+  void initState() {
+    super.initState();
+    _loadnotes();
+  }
+
+  Future<void> _loadnotes() async {
+    final List<Note> loadedNotes = await noteService.loadNotes();
+    setState(() {
+      allNotes = loadedNotes;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Notes Sphere", style: AppTextStyles.appTitle),
+        title: const Text("Notes Sphere", style: AppTextStyles.appTitle),
       ),
       body: Padding(
-        padding: EdgeInsets.all(10),
+        padding: const EdgeInsets.all(10),
         child: Column(
           children: [
             const SizedBox(height: AppConstants.kDefaultPadding),
-            ProgressCard(completedTasks: 10, totalTasks: 10),
+            const ProgressCard(completedTasks: 10, totalTasks: 10),
             const SizedBox(height: AppConstants.kDefaultPadding),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,7 +55,7 @@ class _HomePageState extends State<HomePage> {
                   child: NotesToDoCard(
                     icon: Icons.bookmarks_outlined,
                     title: 'Notes',
-                    description: '40 notes',
+                    description: '${allNotes.length} notes',
                   ),
                 ),
                 GestureDetector(
@@ -45,7 +63,7 @@ class _HomePageState extends State<HomePage> {
                   onTap: () {
                     AppRoutes.routes.go("/todos");
                   },
-                  child: NotesToDoCard(
+                  child: const NotesToDoCard(
                     icon: Icons.today_outlined,
                     title: 'To-Do List',
                     description: '10 Task',
@@ -54,7 +72,7 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             const SizedBox(height: 20),
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Today's Progress", style: AppTextStyles.appSubTitle),

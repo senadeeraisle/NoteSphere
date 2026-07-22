@@ -14,6 +14,8 @@ class ToDos {
   final DateTime date;
   @HiveField(4)
   final DateTime time;
+  @HiveField(5)
+  final bool isDone;
 
   ToDos({
     String? id,
@@ -21,5 +23,6 @@ class ToDos {
     required this.description,
     required this.date,
     required this.time,
-  }) : id = id ?? Uuid().v4();
+    required this.isDone,
+  }) : id = id ?? const Uuid().v4();
 }
