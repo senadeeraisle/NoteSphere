@@ -44,7 +44,7 @@ class _TodosPageState extends State<TodosPage>
   Future<void> _checkIfUserIsNew() async {
     final bool isNewUser = await toDoService.isNewUser();
     if (isNewUser) {
-      await toDoService.createInitialNotes();
+      await toDoService.createInitialTodos();
     }
     await _loadToDos();
   }

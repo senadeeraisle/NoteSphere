@@ -34,7 +34,7 @@ class ToDoService {
   }
 
   //create the initial todos if the box is empty
-  Future<void> createInitialNotes() async {
+  Future<void> createInitialTodos() async {
     await _myBox.put("todos", defaultToDos);
   }
   //method to load todos
