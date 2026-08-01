@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:notes_sphere/helpers/snackbar.dart';
 import 'package:notes_sphere/models/todos_model.dart';
+import 'package:notes_sphere/pages/inherited_widget.dart';
 import 'package:notes_sphere/services/to_dos_service.dart';
 import 'package:notes_sphere/utils/colors.dart';
 import 'package:notes_sphere/utils/router.dart';
@@ -71,9 +72,10 @@ class _TodosPageState extends State<TodosPage>
         );
         await toDoService.addTask(newTodo);
         _taskContraller.clear();
-        setState(() {
-          incompletedToDos.add(newTodo);
-        });
+        _loadToDos();
+        if (ToDOData.of(context) != null) {
+          ToDOData.of(context)!.onTodosChanged(allToDos);
+        }
         AppHelpers.showSnackBar(context, "Added todo successfully");
         Navigator.pop(context);
       }

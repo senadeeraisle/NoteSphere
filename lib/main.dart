@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:notes_sphere/models/notes_model.dart';
 import 'package:notes_sphere/models/todos_model.dart';
+import 'package:notes_sphere/pages/inherited_widget.dart';
 import 'package:notes_sphere/utils/router.dart';
 import 'package:notes_sphere/utils/theme_data.dart';
 
@@ -24,13 +25,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: "Notes Sphere",
-      debugShowCheckedModeBanner: false,
-      theme: ThemeClass.darkTheme.copyWith(
-        textTheme: GoogleFonts.dmSansTextTheme(Theme.of(context).textTheme),
+    return ToDOData(
+      todo: [],
+      onTodosChanged: (p0) {},
+      child: MaterialApp.router(
+        title: "Notes Sphere",
+        debugShowCheckedModeBanner: false,
+        theme: ThemeClass.darkTheme.copyWith(
+          textTheme: GoogleFonts.dmSansTextTheme(Theme.of(context).textTheme),
+        ),
+        routerConfig: AppRoutes.routes,
       ),
-      routerConfig: AppRoutes.routes,
     );
   }
 }
